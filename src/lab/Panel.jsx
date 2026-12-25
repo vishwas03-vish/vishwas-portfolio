@@ -5,6 +5,7 @@ import {
   caseStudies,
   robotics,
   moreProjects,
+  experience,
   workSteps,
   leadership,
   achievements,
@@ -206,10 +207,30 @@ function AboutBody() {
         </p>
       )}
 
+      <Part title="Experience">
+        {experience.map((x) => (
+          <div className="p-item" key={x.org}>
+            <h4>
+              {x.role}, {x.org} <span className="p-muted">· {x.when}</span>
+            </h4>
+            <ul>
+              {x.points.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </Part>
+
       <Part title="Contact">
         <p className="p-email">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </p>
+        {profile.phone && (
+          <p className="p-email">
+            <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+          </p>
+        )}
         <div className="p-actions">
           <CopyEmail />
           <a className="lbtn" href={profile.resume} download>

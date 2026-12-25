@@ -40,6 +40,7 @@ function run(input) {
         { text: "/robotics", href: "#robotics" },
         { text: "/more_projects", href: "#projects" },
         { text: "/how_i_work", href: "#how-i-work" },
+        { text: "/experience", href: "#experience" },
         { text: "/leadership", href: "#leadership" },
         { text: "/skills", href: "#skills" },
         { text: "/about", href: "#about" },
@@ -65,6 +66,7 @@ function run(input) {
       return [
         "[INFO] [launch]: starting contact node",
         { text: `email: ${profile.email}`, href: `mailto:${profile.email}` },
+        { text: `phone: ${profile.phone}`, href: `tel:${profile.phone.replace(/\s/g, "")}` },
         ...socials.map((s) => ({ text: `${s.label.toLowerCase()}: ${s.handle}`, href: s.url })),
         ...channels.map((c) => ({ text: `channel: ${c.handle}`, href: c.url })),
       ];

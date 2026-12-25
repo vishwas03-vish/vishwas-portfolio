@@ -15,6 +15,7 @@ export const profile = {
   subline: "I turn real user problems into working software, with AI, full-stack and robotics.",
   location: "Shivamogga, Karnataka, India",
   email: "vishwasvishu376@gmail.com",
+  phone: "+91 94824 80642",
   resume: "/vishwas_resume.pdf",
   availability: "Open to new-grad FDE roles from January 2027, remote or on-site.",
 };
@@ -249,6 +250,20 @@ export const workSteps = [
   {
     step: "Improve from feedback",
     text: "Test against hard cases, then go back to the people using it. The audit agent was measured on 20 adversarial tests, the trading bot on 32 backtest windows.",
+  },
+];
+
+// Work experience, newest first. `when` shows in the margin.
+export const experience = [
+  {
+    role: "Robotics Workflow Intern",
+    org: "ProjectX (Infinity Cloud)",
+    when: "Nov 2026 – present",
+    points: [
+      "Worked on robotics workflows for Infinity, a cloud platform aimed at working robotics engineers.",
+      "Tested development builds of the robotics environment and reported issues directly to the product team.",
+      "Asked robotics engineers on Reddit and LinkedIn how they simulate and test, and what wastes their time.",
+    ],
   },
 ];
 

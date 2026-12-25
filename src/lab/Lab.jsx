@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import Scene from "./Scene.jsx";
 import Panel, { CopyEmail, Ext } from "./Panel.jsx";
 import { STOPS } from "./stops.js";
-import { profile, socials } from "../data.js";
+import { profile, socials, experience } from "../data.js";
 import "./lab.css";
 
 function useMedia(q) {
@@ -95,8 +95,19 @@ function StopCard({ i, go, open }) {
         <p className="card__kicker">{s.kicker.filter(Boolean).join(" · ")}</p>
         <h2 className="card__title">{s.title}</h2>
         <p className="card__text">{s.text}</p>
+        {experience[0] && (
+          <p className="card__now">
+            Now: {experience[0].role} at {experience[0].org}
+          </p>
+        )}
         <p className="card__email">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          {profile.phone && (
+            <>
+              <br />
+              <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+            </>
+          )}
         </p>
         <div className="card__actions">
           <CopyEmail />

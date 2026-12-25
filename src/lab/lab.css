@@ -309,6 +309,11 @@ h1.card__title {
   color: var(--l-grey);
   font-size: 0.875rem;
 }
+.card__now {
+  margin: -0.5rem 0 1rem;
+  color: var(--l-grey);
+  font-size: 0.9375rem;
+}
 .card__email {
   font-size: 1.125rem;
   margin-bottom: 1rem;

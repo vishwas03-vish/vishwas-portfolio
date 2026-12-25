@@ -8,6 +8,7 @@ import {
   caseStudies,
   robotics,
   moreProjects,
+  experience,
   workSteps,
   leadership,
   achievements,
@@ -20,6 +21,7 @@ import {
 
 const NAV = [
   ["#work", "Work"],
+  ["#experience", "Experience"],
   ["#robotics", "Robotics"],
   ["#how-i-work", "How I work"],
   ["#about", "About"],
@@ -278,6 +280,18 @@ export default function App({ onEnterLab }) {
           ))}
         </section>
 
+        {/* Experience */}
+        <section className="wrap sec" id="experience" aria-labelledby="experience-t">
+          <SectionTitle id="experience-t">Experience</SectionTitle>
+          {experience.map((x) => (
+            <Row key={x.org} side={x.when}>
+              <h3>{x.role}</h3>
+              <p className="muted small">{x.org}</p>
+              <Bullets items={x.points} />
+            </Row>
+          ))}
+        </section>
+
         {/* 3. Robotics */}
         <section className="wrap sec" id="robotics" aria-labelledby="robotics-t">
           <SectionTitle id="robotics-t">I also build robots</SectionTitle>
@@ -432,10 +446,15 @@ export default function App({ onEnterLab }) {
           <div className="grid contact" id="contact">
             <div className="main">
               <h2 id="contact-t">Contact</h2>
-              <p>Email is the fastest way to reach me.</p>
+              <p>Email or call, whichever suits you.</p>
               <p className="email">
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </p>
+              {profile.phone && (
+                <p className="phone">
+                  <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+                </p>
+              )}
               <div className="actions">
                 <CopyEmail />
                 <a className="btn" href={profile.resume} download>
