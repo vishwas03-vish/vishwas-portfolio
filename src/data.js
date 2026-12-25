@@ -17,7 +17,7 @@ export const profile = {
   email: "vishwasvishu376@gmail.com",
   phone: "+91 94824 80642",
   resume: "/vishwas_resume.pdf",
-  availability: "Open to new-grad FDE roles from January 2027, remote or on-site.",
+  availability: "Open to robotics internships, and to new-grad FDE roles from January 2027. Remote or on-site.",
 };
 
 export const socials = [

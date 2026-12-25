@@ -39,6 +39,7 @@ function StopCard({ i, go, open }) {
             Download resume
           </a>
         </div>
+        <p className="card__avail">{profile.availability}</p>
         <p className="card__hint">Scroll, use the arrow keys, or click a station.</p>
       </>
     );
@@ -108,7 +109,7 @@ function StopCard({ i, go, open }) {
   );
 }
 
-export default function Lab({ entered, onReady, onExit }) {
+export default function Lab({ entered, onReady }) {
   const [active, setActive] = useState(0);
   const [panel, setPanel] = useState(null);
   const narrow = useMedia("(max-width: 820px)");
@@ -235,10 +236,6 @@ export default function Lab({ entered, onReady, onExit }) {
               </a>
               <button type="button" onClick={() => go(last)}>
                 Contact
-              </button>
-              <button type="button" onClick={onExit}>
-                <span className="long">Read as a page</span>
-                <span className="short" aria-hidden="true">Page</span>
               </button>
             </nav>
           </header>
