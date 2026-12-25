@@ -39,7 +39,7 @@ function StopCard({ i, go, open }) {
             Download resume
           </a>
         </div>
-        <p className="card__avail">{profile.openTo}</p>
+        <p className="card__avail">{profile.availability}</p>
         <p className="card__hint">Scroll, use the arrow keys, or click a station.</p>
       </>
     );

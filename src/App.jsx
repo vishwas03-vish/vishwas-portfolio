@@ -259,7 +259,7 @@ export default function App({ onEnterLab }) {
               </a>
             </div>
             <p className="hero__note">
-              {profile.name}, {profile.location}. {profile.openTo}
+              {profile.name}, {profile.location}. {profile.availability}
             </p>
           </div>
           <figure className="hero__pic">
