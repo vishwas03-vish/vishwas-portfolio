@@ -254,16 +254,6 @@ strong {
   border-color: var(--accent);
 }
 
-/* Shown for a moment while the 3D lab's code downloads. */
-.lab-loading {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #05070a;
-  color: #98a1ae;
-  font: 0.875rem var(--mono);
-}
 
 /* Hero */
 

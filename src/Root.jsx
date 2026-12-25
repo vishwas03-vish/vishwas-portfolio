@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import App from "./App.jsx";
+import Loader from "./Loader.jsx";
 
 // The 3D lab is its own chunk, so the page never downloads three.js.
 const Lab = lazy(() => import("./lab/Lab.jsx"));
@@ -26,19 +27,26 @@ function initialMode(webgl) {
   return "lab";
 }
 
-function LabLoading() {
-  return <div className="lab-loading" role="status">Loading the lab</div>;
-}
-
 export default function Root() {
   const [webgl] = useState(hasWebGL2);
   const [mode, setMode] = useState(() => initialMode(webgl));
+  // Lab start-up: the loader shows until the scene is ready, then fades
+  // while the camera flies in.
+  const [labReady, setLabReady] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const [loaderGone, setLoaderGone] = useState(false);
+  const onEnter = useCallback(() => setEntered(true), []);
+  const onGone = useCallback(() => setLoaderGone(true), []);
+  const onReady = useCallback(() => setLabReady(true), []);
 
   const switchTo = useCallback((m) => {
     const url = new URL(window.location.href);
     url.searchParams.set("view", m);
     url.hash = "";
     window.history.replaceState(null, "", url);
+    setLabReady(false);
+    setEntered(false);
+    setLoaderGone(false);
     setMode(m);
     window.scrollTo(0, 0);
   }, []);
@@ -50,9 +58,12 @@ export default function Root() {
 
   if (mode === "lab") {
     return (
-      <Suspense fallback={<LabLoading />}>
-        <Lab onExit={() => switchTo("page")} />
-      </Suspense>
+      <>
+        <Suspense fallback={null}>
+          <Lab entered={entered} onReady={onReady} onExit={() => switchTo("page")} />
+        </Suspense>
+        {!loaderGone && <Loader ready={labReady} onEnter={onEnter} onGone={onGone} />}
+      </>
     );
   }
   return <App onEnterLab={webgl ? () => switchTo("lab") : null} />;

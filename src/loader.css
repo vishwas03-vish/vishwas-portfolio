@@ -1,0 +1,168 @@
+/* Loading screen for the 3D lab: a LiDAR scope with a rotating sweep. */
+
+.ld {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: #05070a;
+  color: #e9edf2;
+  font-family: var(--sans);
+  transition: opacity 0.85s ease, visibility 0.85s;
+}
+.ld.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ld__in {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.2, 1), filter 0.85s;
+}
+.ld.is-leaving .ld__in {
+  transform: scale(1.35);
+  filter: blur(6px);
+}
+
+.ld__scope {
+  position: relative;
+  width: min(15rem, 60vw);
+  aspect-ratio: 1;
+  margin-bottom: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 237, 242, 0.18);
+  overflow: hidden;
+}
+.ld__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 237, 242, 0.1);
+}
+.ld__ring--1 {
+  inset: 18%;
+}
+.ld__ring--2 {
+  inset: 36%;
+}
+.ld__cross::before,
+.ld__cross::after {
+  content: "";
+  position: absolute;
+  background: rgba(233, 237, 242, 0.08);
+}
+.ld__cross::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.ld__cross::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.ld__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 178, 63, 0) 0deg,
+    rgba(255, 178, 63, 0) 250deg,
+    rgba(255, 178, 63, 0.42) 359deg,
+    rgba(255, 178, 63, 0) 360deg
+  );
+  animation: ld-spin var(--sweep) linear infinite;
+}
+@keyframes ld-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ld__pt {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: #ffcf85;
+  box-shadow: 0 0 8px rgba(255, 178, 63, 0.9);
+  opacity: 0;
+  animation: ld-hit var(--sweep) linear infinite backwards;
+}
+@keyframes ld-hit {
+  0% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+  12% {
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+.ld__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #ffb23f;
+  box-shadow: 0 0 0 4px rgba(255, 178, 63, 0.18);
+}
+
+.ld__name {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.ld__status {
+  display: flex;
+  gap: 0.75rem;
+  color: #98a1ae;
+  font-size: 0.9375rem;
+}
+.ld__pct {
+  min-width: 3.2em;
+  color: #ffb23f;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.ld__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(233, 237, 242, 0.08);
+}
+.ld__bar i {
+  display: block;
+  height: 100%;
+  background: #ffb23f;
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld__sweep,
+  .ld__pt {
+    animation: none;
+  }
+  .ld__pt {
+    opacity: 0.6;
+  }
+  .ld,
+  .ld__in {
+    transition: none;
+  }
+}

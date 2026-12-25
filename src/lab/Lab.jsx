@@ -17,52 +17,6 @@ function useMedia(q) {
   return m;
 }
 
-const BOOT = [
-  "$ ros2 launch vishwas lab.launch.py",
-  "[INFO] robot_state_publisher: robot description loaded",
-  "[INFO] lab: 4 project stations online",
-  "[INFO] nav2: path planned through the lab",
-];
-
-function Boot({ ready, onEnter, onExit }) {
-  const [shown, setShown] = useState(0);
-  const btn = useRef(null);
-  useEffect(() => {
-    if (shown >= BOOT.length) return;
-    const t = setTimeout(() => setShown((s) => s + 1), shown === 0 ? 250 : 380);
-    return () => clearTimeout(t);
-  }, [shown]);
-  const done = ready && shown >= BOOT.length;
-  useEffect(() => {
-    if (done) btn.current?.focus();
-  }, [done]);
-  return (
-    <div className="boot">
-      <div className="boot__in">
-        <p className="boot__name">{profile.name}</p>
-        <pre className="boot__log" aria-hidden="true">
-          {BOOT.slice(0, shown).map((l) => (
-            <span key={l}>{l}</span>
-          ))}
-          {done && <span className="ok">[ OK ] lab ready</span>}
-        </pre>
-        <div className="boot__bar" aria-hidden="true">
-          <i style={{ transform: `scaleX(${(shown + (ready ? 1 : 0)) / (BOOT.length + 1)})` }} />
-        </div>
-        <div className="boot__actions">
-          <button ref={btn} type="button" className="lbtn lbtn--primary" onClick={onEnter} disabled={!done}>
-            {done ? "Enter the lab" : "Starting the lab"}
-          </button>
-          <button type="button" className="lbtn lbtn--ghost" onClick={onExit}>
-            Read it as a page instead
-          </button>
-        </div>
-        <p className="boot__hint">A 3D walk through my projects. Best with a mouse or trackpad.</p>
-      </div>
-    </div>
-  );
-}
-
 function StopCard({ i, go, open }) {
   const s = STOPS[i];
   const next = STOPS[i + 1];
@@ -154,14 +108,11 @@ function StopCard({ i, go, open }) {
   );
 }
 
-export default function Lab({ onExit }) {
-  const [phase, setPhase] = useState("boot");
-  const [ready, setReady] = useState(false);
+export default function Lab({ entered, onReady, onExit }) {
   const [active, setActive] = useState(0);
   const [panel, setPanel] = useState(null);
   const narrow = useMedia("(max-width: 820px)");
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
-  const entered = phase === "in";
   const last = STOPS.length - 1;
 
   const go = useCallback((i) => setActive(Math.max(0, Math.min(last, i))), [last]);
@@ -265,13 +216,11 @@ export default function Lab({ onExit }) {
             entered={entered}
             shift={narrow ? 0 : 1}
             onSelect={onSelect}
-            onReady={() => setReady(true)}
+            onReady={onReady}
             instant={reduce}
           />
         </Canvas>
       </div>
-
-      {!entered && <Boot ready={ready} onEnter={() => setPhase("in")} onExit={onExit} />}
 
       {entered && (
         <>

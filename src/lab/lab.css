@@ -1,6 +1,6 @@
 /* The 3D lab. Dark room, light text, one amber accent that matches
-   the highlights in the scene. Inter for text, Plex Mono only for the
-   boot log. Everything sits on top of a full-screen canvas. */
+   the highlights in the scene, set in Inter. Everything sits on top of
+   a full-screen canvas. */
 
 .lab {
   --l-bg: #05070a;
@@ -108,69 +108,6 @@ body.in-lab {
   background: rgba(255, 178, 63, 0.25);
   border-color: transparent;
   color: var(--l-ink);
-}
-
-/* ── Boot screen ─────────────────────────────────────────── */
-.boot {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: radial-gradient(ellipse at 50% 60%, rgba(5, 7, 10, 0.55), rgba(5, 7, 10, 0.92) 70%);
-}
-.boot__in {
-  width: min(34rem, 100%);
-}
-.boot__name {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin-bottom: 1.5rem;
-}
-.boot__log {
-  min-height: 7.5em;
-  margin: 0 0 1rem;
-  font: 0.8125rem/1.7 var(--mono);
-  color: var(--l-grey);
-  white-space: pre-wrap;
-}
-.boot__log span {
-  display: block;
-  animation: boot-line 0.3s ease-out both;
-}
-.boot__log .ok {
-  color: var(--l-accent);
-}
-@keyframes boot-line {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-.boot__bar {
-  height: 2px;
-  background: var(--l-line);
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-}
-.boot__bar i {
-  display: block;
-  height: 100%;
-  background: var(--l-accent);
-  transform-origin: left;
-  transition: transform 0.35s ease-out;
-}
-.boot__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.boot__hint {
-  margin-top: 1rem;
-  color: var(--l-grey);
-  font-size: 0.875rem;
 }
 
 /* ── HUD ─────────────────────────────────────────────────── */
