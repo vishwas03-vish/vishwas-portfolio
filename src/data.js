@@ -26,49 +26,70 @@ export const socials = [
   { label: "Instagram", handle: "@ofcoursevish", url: "https://www.instagram.com/ofcoursevish" },
 ];
 
+// The project shown beside the headline at the top of the page.
+export const heroFeature = {
+  href: "#track-nes",
+  image: "/case-studies/jnnce-bus-app/poster.jpg",
+  alt: "track NES on a phone: a map with the bus's live position, the stop it is at, and the next stops with their expected times.",
+  caption: "track NES, live bus tracking for NES school and college buses.",
+  linkText: "Read the case study",
+};
+
 // ── Featured case studies ─────────────────────────────────────
-// Each one reads as a short story: Problem, People, What I built,
-// Decisions, Result/Status. Leave a part null to hide it.
+// Each one reads as a short story: problem, people, what I built,
+// decisions, result. `notes` sit in the margin. Leave a part null to hide it.
 export const caseStudies = [
   {
-    id: "bus-network",
-    name: "JNNCE Bus Network",
-    tagline: "A cross-platform mobile app for the college bus network",
-    meta: ["Lead story", "Team lead", "React Native, Expo, Google Maps API"],
-    problem:
-      "Students had no dependable way to see where their assigned bus was or when it would reach their stop. The app is designed to solve that for every student, driver and the college that runs the buses.",
+    id: "track-nes",
+    name: "track NES",
+    tagline: "Live bus tracking for the NES school and college buses",
+    notes: [
+      ["Role", "Team lead"],
+      ["For", "NPS (school) and JNNCE (college), both run by NES"],
+      ["Status", "Pre-launch prototype, launching January 2027"],
+      ["Built with", "React Native, Expo, Google Maps API"],
+    ],
+    problem: [
+      "Every morning, parents put their children on an NES bus and then have no way of knowing where it is, whether their child got on, or when it will reach the stop. When a bus runs late, all a parent can do is wait and worry.",
+      "track NES is designed to solve that. There are two versions, one for NPS school students and one for JNNCE college students.",
+    ],
     people: [
       {
+        who: "Parents",
+        text: "want to know their child is on the bus and when it will arrive. The app shows the bus live on a map with an ETA, and sends alerts such as when the bus starts its morning pickup.",
+      },
+      {
         who: "Students",
-        text: "need to know where their own bus is and when it will reach their stop, so I built live location, ETA and alerts for each student's assigned bus.",
+        text: "need to know when to be at the stop. Each student sees only their own bus, their stop and the expected time at every stop on the route.",
       },
       {
         who: "Drivers",
-        text: "need a simple way to run each trip and check who has boarded, so they get their own interface with trip management and QR-based boarding.",
+        text: "need something simple to use while on duty. They have their own interface to run the trip and mark who has boarded at each stop, including QR-based boarding.",
       },
       {
         who: "Management",
-        text: "needs to plan across the whole fleet, so I modelled the college's 40-bus network with simulated trips, with an admin dashboard planned next.",
+        text: "needs to see the whole fleet. I modelled JNNCE's 40-bus network with simulated trips, and an admin dashboard is planned next.",
       },
     ],
     built: [
-      "Separate student and driver interfaces in one React Native and Expo app.",
-      "Live bus location and ETA on Google Maps, with alerts for each student's assigned bus.",
-      "QR-based boarding, so drivers can mark who is on the bus at each stop.",
-      "The 40-bus network modelled with simulated trips.",
+      "Two versions of the app, for NPS and JNNCE, each with separate student and driver interfaces.",
+      "Live bus position and ETA on Google Maps, with the stop list and expected times.",
+      "Trip alerts, such as a notification when the bus starts its morning pickup.",
+      "Boarding attendance at each stop, including QR-based boarding.",
+      "JNNCE's 40-bus network modelled with simulated trips.",
     ],
     decisions: [
-      "Cross-platform with React Native and Expo, so one codebase serves every student's phone.",
-      "Simulated trips first: the full 40-bus network can be exercised before live phone GPS is switched on.",
+      "React Native with Expo, so one codebase runs on whatever phones parents, students and drivers already have.",
+      "Simulated trips before live GPS, so the whole 40-bus network can be tested end to end before live phone GPS goes into the buses.",
     ],
     statusLabel: "Status",
-    status: "Pre-launch prototype, launching January 2027.",
+    status: "Pre-launch prototype. Launching January 2027.",
     next: "Firebase, live phone GPS and an admin dashboard.",
     media: {
       video: {
         src: "/case-studies/jnnce-bus-app/demo.mp4",
-        poster: "/case-studies/jnnce-bus-app/poster.jpg",
-        caption: "App walkthrough (45 seconds): live bus location, the driver's trip screen, boarding and the route view.",
+        poster: "/case-studies/jnnce-bus-app/video-poster.jpg",
+        caption: "The app in 45 seconds: live tracking, the driver's trip screen, boarding attendance and the route view.",
       },
       images: [],
     },
@@ -77,21 +98,25 @@ export const caseStudies = [
   {
     id: "ghost-data-audit-agent",
     name: "Ghost Data Audit Agent",
-    tagline: "A privacy-compliance agent that checks deleted data is really gone",
-    meta: ["HackerRank Orchestrate 2026", "24-hour hackathon", "Python, SQLite, Gemini API, Pydantic, PyMuPDF"],
-    problem:
-      "A deletion request is only done when the customer's data is gone everywhere: databases, replicas, logs, PDFs and screenshots. The task was to verify that for every request and produce an evidence-backed remediation plan.",
+    tagline: "Checking that deleted customer data is really gone",
+    notes: [
+      ["Event", "HackerRank Orchestrate 2026, a 24-hour hackathon"],
+      ["Built with", "Python, SQLite, Google Gemini API, Pydantic, PyMuPDF"],
+    ],
+    problem: [
+      "When a customer asks a company to delete their data, the deletion has to reach every copy: the main database, replicas, logs, exported PDFs and even screenshots. The task was to check this for 518 deletion requests and write an evidence-backed remediation plan for each one.",
+    ],
     people: null,
     built: [
-      "Evidence-backed remediation plans for 518 deletion requests.",
-      "Normalized 94 evidence files in 10 formats, using bipartite matching to attribute deleted records without guessing ownership.",
+      "An agent that takes each request, finds every place the person's data lives and checks whether it is really gone.",
+      "It normalised 94 evidence files in 10 formats and used bipartite matching to tie each deleted record to its owner without guessing.",
     ],
     decisions: [
-      "Rules are plain Python. Identity resolution, replica state and policy rules have to give the same, auditable answer on every run, so they are deterministic code, not model output.",
-      "Gemini is used only where fixed rules can't work: transcribing screenshots and classifying intent in requests written in several languages.",
+      "The rules are plain Python. An audit has to give the same answer every time it runs, so identity matching, replica state and policy checks are ordinary code, not model output.",
+      "Gemini does only the two jobs code can't: reading text in screenshots, and working out what a request means when it is written in another language.",
     ],
     status:
-      "100% status accuracy and 96.2% step-level F1 (100% precision), measured across 20 adversarial tests, at about $0.08 per run.",
+      "100% status accuracy and 96.2% step-level F1, with 100% precision, across 20 adversarial tests. A full run costs about $0.08.",
     next: null,
     media: { video: null, images: [] },
     links: [{ label: "Code on GitHub", url: "https://github.com/vishwasvishubm/ghost-data-audit-agent" }],
@@ -100,9 +125,13 @@ export const caseStudies = [
     id: "v-mitra",
     name: "V-M.I.T.R.A",
     tagline: "Virtual Mentor for Intelligent Technical and Robotics Analysis",
-    meta: ["Team lead, team of 4", "ROS 2 Jazzy, Gazebo, React, FastAPI"],
-    problem:
+    notes: [
+      ["Role", "Team lead, team of 4"],
+      ["Built with", "ROS 2 Jazzy, Gazebo, RViz, React, FastAPI, PostgreSQL, Docker"],
+    ],
+    problem: [
       "V–M.I.T.R.A is a smart virtual robotics laboratory that connects an interactive learning platform with ROS 2 and simulation tools, enabling students to learn, execute, and analyze robotics experiments in a guided environment.",
+    ],
     people: [
       {
         who: "Students",
@@ -110,8 +139,8 @@ export const caseStudies = [
       },
     ],
     built: [
-      "Each experiment pairs a step-by-step procedure with real ROS 2 terminals and a live Gazebo view in the browser, plus an AI tutor.",
-      "Experiments cover SLAM mapping, autonomous navigation, obstacle avoidance, LiDAR integration and TurtleBot simulation, with AI-assisted debugging.",
+      "Each experiment puts a step-by-step procedure next to real ROS 2 terminals and a live Gazebo view in the browser, with an AI tutor on hand.",
+      "Experiments include SLAM mapping, autonomous navigation, obstacle avoidance, LiDAR integration and TurtleBot simulation, with AI-assisted debugging.",
     ],
     decisions: null,
     status: "First version built in three months by a team of four.",
@@ -124,7 +153,7 @@ export const caseStudies = [
           width: 1920,
           height: 1080,
           alt: "The V-M.I.T.R.A lab running the Obstacle Avoidance experiment: a step-by-step procedure on the left, ROS 2 launch logs in a terminal in the middle, and Gazebo Sim on the right showing a TurtleBot3 inside a walled world with pillars.",
-          caption: "Experiment 5, Obstacle Avoidance: procedure, ROS 2 terminal and Gazebo side by side.",
+          caption: "Experiment 5, obstacle avoidance. The procedure, a ROS 2 terminal and Gazebo, side by side.",
         },
       ],
     },
@@ -134,7 +163,11 @@ export const caseStudies = [
 
 // ── Robotics section ──────────────────────────────────────────
 export const robotics = {
+  intro:
+    "I build with ROS 2: robot descriptions, Gazebo and RViz simulations, and tools that run them in a browser. The robot below runs a small go-to-goal controller. Click anywhere to give it a goal, or drag to set its heading.",
   vmitra: {
+    summary:
+      "The lab's experiments cover SLAM mapping, autonomous navigation, obstacle avoidance, LiDAR integration and TurtleBot simulation, with AI-assisted debugging when something breaks.",
     features: [
       "SLAM mapping",
       "Autonomous navigation",
@@ -143,43 +176,30 @@ export const robotics = {
       "TurtleBot simulation",
       "AI-assisted debugging",
     ],
-    stack: [
-      "ROS 2 Jazzy",
-      "Python",
-      "URDF",
-      "ament_cmake",
-      "Gazebo",
-      "RViz",
-      "rosbridge",
-      "React",
-      "FastAPI",
-      "PostgreSQL",
-      "Docker",
-      "Ubuntu",
-    ],
+    stack: "ROS 2 Jazzy, Python, URDF, ament_cmake, Gazebo, RViz, rosbridge, React, FastAPI, PostgreSQL, Docker, Ubuntu",
   },
   webTerminal: {
     name: "ROS 2 Web Terminal",
     summary:
       "A real Ubuntu terminal in the browser for running ROS 2. Run a launch file and the Gazebo or RViz view opens in its own tab, rendered on a headless server.",
     highlights: [
-      "Real bash shell streamed over WebSockets, protected with a token.",
-      "Detects ros2 launch and opens the simulation view automatically.",
-      "Headless Gazebo and RViz shown in the browser with Xvfb, x11vnc and noVNC.",
+      "A real bash shell streamed over WebSockets, protected with a token.",
+      "It spots ros2 launch and opens the simulation view automatically.",
+      "Headless Gazebo and RViz reach the browser through Xvfb, x11vnc and noVNC.",
     ],
     stack: "React, Vite, xterm.js, Node.js, node-pty, WebSockets, noVNC, ROS 2",
   },
   reposUrl: "https://github.com/vishwasvishubm?tab=repositories&q=ROS+2",
 };
 
-// ── More projects (short cards) ───────────────────────────────
+// ── More projects ─────────────────────────────────────────────
 export const moreProjects = [
   {
     id: "autonomous-trading-bot",
     name: "Autonomous Trading Bot",
-    meta: "2nd prize, MANTHAN 2026 · Team Tit4Tat",
+    meta: "2nd prize, MANTHAN 2026",
     summary:
-      "An explainable trading bot that reads a live Kafka stream of prices and news and places its own orders through a REST gateway. It returned +107.9% against the market's +81.5% over 1,008 trading days on 40 unseen stocks in the official pre-flight test.",
+      "An explainable trading bot that reads a live Kafka stream of prices and news and places its own orders through a REST gateway. In the official pre-flight test it returned +107.9% against the market's +81.5% over 1,008 trading days on 40 stocks it had never seen.",
     stack: "Python, Kafka, REST APIs, pandas, Streamlit",
     link: { label: "Code on GitHub", url: "https://github.com/vishwasvishubm/autonomous-trading-bot" },
   },
@@ -188,7 +208,7 @@ export const moreProjects = [
     name: "FRIDAY OS",
     meta: "Personal project",
     summary:
-      "A lightweight, modular desktop assistant for Windows 11 with wake-word detection, voice interaction, task execution and desktop automation, without needing a large language model running locally.",
+      "A small desktop assistant for Windows 11. It listens for a wake word, takes voice commands, runs tasks and automates the desktop, without a large language model running locally.",
     stack: "Python, OpenWakeWord, speech and audio processing",
     link: null,
   },
@@ -197,7 +217,7 @@ export const moreProjects = [
     name: "ClassPulse",
     meta: "Personal project",
     summary:
-      "A real-time class notification and timetable system. Students get reminders, live class countdowns and announcements, while administrators manage the schedules behind them.",
+      "Class reminders and timetables for a college. Students get reminders, a countdown to the next class and announcements, and administrators manage the schedules.",
     stack: "React, Vite, Tailwind CSS",
     link: null,
   },
@@ -206,7 +226,7 @@ export const moreProjects = [
     name: "RouteX",
     meta: "Team lead",
     summary:
-      "An AI-assisted platform for planning group trips and shared expenses, with itinerary help from the OpenAI API, routes on Google Maps and Mapbox, and destination weather from OpenWeatherMap.",
+      "Group trip and expense planning. The OpenAI API helps with itineraries, Google Maps and Mapbox handle routes, and OpenWeatherMap adds the weather at each destination.",
     stack: "Python, JavaScript, Tailwind CSS, OpenAI API, Google Maps, Mapbox",
     link: null,
   },
@@ -216,19 +236,19 @@ export const moreProjects = [
 export const workSteps = [
   {
     step: "Listen to users",
-    text: "Start with the people who will use it. On the bus app that meant students, drivers and college management, who each need something different.",
+    text: "track NES started with what parents, students, drivers and management each needed from the buses, and those needs were different.",
   },
   {
     step: "Scope the problem",
-    text: "Turn what I hear into one clear problem and a first version small enough to build, then say plainly what comes next.",
+    text: "Pick the one problem worth solving first. For track NES that was knowing where the bus is. The admin dashboard can wait.",
   },
   {
     step: "Build and ship",
-    text: "Use the simplest reliable tool for each part. In the Ghost Data Audit Agent, rules are plain Python and the model only handles what rules can't.",
+    text: "Use plain code where the answer must be exact and a model only where code can't do the job, as in the Ghost Data Audit Agent.",
   },
   {
     step: "Improve from feedback",
-    text: "Test against real conditions and change what doesn't hold up, then go back to the users and repeat.",
+    text: "Test against hard cases, then go back to the people using it. The audit agent was measured on 20 adversarial tests, the trading bot on 32 backtest windows.",
   },
 ];
 
@@ -236,7 +256,7 @@ export const leadership = [
   {
     title: "Technical team head, FOSSHACK",
     detail:
-      "Led the technical side of FOSSHACK, a 36-hour FOSS United hackathon held at PES ITM, Shivamogga, and helped conduct the event.",
+      "Led the technical side of FOSSHACK, a 36-hour FOSS United hackathon held at PES ITM, Shivamogga, and helped run the event.",
     year: "2025",
   },
   {
@@ -246,30 +266,29 @@ export const leadership = [
   },
 ];
 
-// Competition results. `place` shows in the left column.
+// Competition results. `place` shows in the margin.
 export const achievements = [
   {
     place: "2nd prize",
     title: "MANTHAN 2026 hackathon",
     event: "Team Tit4Tat",
     detail:
-      "Built an autonomous, explainable trading bot that trades from a live Kafka price and news stream. It returned +107.9% vs the market's +81.5% on 40 unseen stocks in the official pre-flight test.",
+      "An autonomous, explainable trading bot working from a live Kafka price and news stream. It returned +107.9% against the market's +81.5% on 40 unseen stocks in the official pre-flight test.",
   },
   {
     place: "2nd place",
     title: "Engineering a Way Out",
     event: "State-level technical symposium, Aditya 2K24, JNNCE Shivamogga",
-    detail: "Developed an agriculture-focused solution to improve farming methods and crop growth efficiency.",
+    detail: "An agriculture-focused solution to improve farming methods and crop growth efficiency.",
   },
   {
     place: "2nd place",
     title: "Hack-X hackathon",
     event: "MYSTERIO 6.0, JNNCE Shivamogga",
-    detail: "Built a real-time class notification system with browser and WhatsApp alerts, using React.",
+    detail: "A real-time class notification system with browser and WhatsApp alerts, built with React.",
   },
 ];
 
-// Skills I can explain in an interview.
 export const skills = [
   { group: "AI", items: ["Python", "Gemini API", "OpenAI API", "Prompt design", "Structured outputs"] },
   {
@@ -343,25 +362,22 @@ export const certifications = [
 ];
 
 export const channels = [
-  {
-    handle: "@ofcoursevish",
-    url: "https://www.instagram.com/ofcoursevish",
-    about: "my learning journey, currently the ZERO → ROBOT series",
-  },
-  {
-    handle: "@brotechkannada",
-    url: "https://www.instagram.com/brotechkannada",
-    about: "tech, AI, and useful tips and tricks",
-  },
+  { handle: "@ofcoursevish", url: "https://www.instagram.com/ofcoursevish" },
+  { handle: "@brotechkannada", url: "https://www.instagram.com/brotechkannada" },
 ];
 
 export const about = {
   paragraphs: [
-    "I'm a final-year Robotics and AI engineering student at JNNCE, Shivamogga, graduating in 2027.",
-    "I've built AI agents, full-stack web apps, a mobile app and ROS 2 robotics tools, and led the teams on several of them.",
+    "I'm in my final year of a B.E. in Robotics and AI at JNNCE, Shivamogga, finishing in 2027. I've built AI agents, web apps, a mobile app and ROS 2 tools, and led the team on three of them.",
   ],
-  languages: ["English (fluent)", "Kannada (native)", "Hindi (intermediate)", "Spanish (intermediate)"],
-  offTheClock: ["Chess", "Basketball", "Video games"],
+  // Rendered with links to the two Instagram handles in `channels`.
+  channelsText: {
+    before: "I post what I'm learning on Instagram at ",
+    middle: ", currently a series called ZERO → ROBOT. On ",
+    after: " I talk about tech, AI, and useful tips and tricks.",
+  },
+  languages: "English (fluent), Kannada (native), Hindi and Spanish (intermediate)",
+  offTheClock: "Chess, basketball and video games",
 };
 
 export const education = [

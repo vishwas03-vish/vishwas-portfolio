@@ -1,7 +1,8 @@
 # Vishwas B M · Portfolio
 
-React + Vite. The theme is "Field Notes": a light, editorial layout with serif
-headings, one accent colour and projects told as short stories. It also has an
+React + Vite. The layout is a journal article: one reading column, notes in
+the margin, wide figures, Spectral headings and Inter text on white, with one
+ultramarine accent. Projects are told as short stories. It also has an
 RViz-style robot you can drive (in the Robotics section) and an Ubuntu-style
 terminal.
 
