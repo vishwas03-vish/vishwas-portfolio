@@ -1,8 +1,9 @@
 # Vishwas B M · Portfolio
 
-React + Vite. The theme is an occupancy map: grey "unknown" page, white "free"
-rooms with black walls, an RViz-style robot you can drive in the hero, and an
-Ubuntu-style terminal.
+React + Vite. The theme is "Field Notes": a light, editorial layout with serif
+headings, one accent colour and projects told as short stories. It also has an
+RViz-style robot you can drive (in the Robotics section) and an Ubuntu-style
+terminal.
 
 ## Run it locally
 
@@ -15,20 +16,21 @@ Open the link Vite prints (usually http://localhost:5173).
 
 ## Edit your content
 
-Everything you'll want to change is in **`src/data.js`**: projects, skills,
-leadership, certificates, education, channels and links.
+Everything you'll want to change is in **`src/data.js`**: case studies,
+robotics, more projects, how I work, leadership, achievements, skills,
+certificates, about, education and links.
 
-- Anything set to `null` shows as a hatched **Unmapped** box so you can see
-  what's left to fill in.
-- When you're ready to share the site, set `SHOW_PLACEHOLDERS = false` at the
-  top of `src/data.js`. Every unfilled box disappears.
-- Project images go in `public/images/` and are referenced as
-  `"/images/your-file.jpg"`. GIFs work too.
+- Anything set to `null` (or an empty list) is hidden, so you can leave a field
+  empty until you have the real thing.
+- Each case study has `problem`, `people`, `built`, `decisions`, `status` and
+  `next`, plus `media` for screenshots and a video.
+- Case-study media goes in `public/case-studies/<project>/`. Every image needs
+  `alt` text; videos get a `poster` image and can take a `captions` file (.vtt).
+- Certificates with `featured: true` are always shown; the rest sit behind
+  "Show all".
 - Replace `public/vishwas_resume.pdf` to update your resume (keep the name, or
   change `resume` in `data.js`).
-
-Add a project by copying one of the objects in the `projects` array.
-`status` can be `"done"`, `"in-progress"` or `"planned"`.
+- `public/og-image.png` is the 1200×630 social preview image.
 
 Add a terminal command in `src/components/Terminal.jsx`, inside `run()`.
 
@@ -49,11 +51,12 @@ src/
   App.jsx                    page layout and sections
   styles.css                 theme and layout
   components/
-    RobotViewport.jsx        the drivable robot in the hero
-    Terminal.jsx             the terminal section
+    RobotViewport.jsx        the drivable robot in the Robotics section
+    Terminal.jsx             the terminal in About and contact
 public/
+  case-studies/              screenshots and videos for the case studies
   certificates/              certificate PDFs linked from data.js
-  images/                    project screenshots
+  og-image.png               social preview image
   vishwas_resume.pdf
   favicon.svg
 ```

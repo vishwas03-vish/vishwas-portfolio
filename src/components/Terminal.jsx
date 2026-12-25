@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, projects, skills, socials, channels } from "../data.js";
+import { profile, caseStudies, moreProjects, robotics, skills, socials, channels } from "../data.js";
 
 const USER = "vishwas@portfolio";
-
-const STATUS_TEXT = { done: "done", "in-progress": "in progress", planned: "planned" };
 
 const pad = (str, n) => str + " ".repeat(Math.max(1, n - str.length));
 
@@ -30,21 +28,34 @@ function run(input) {
     case "help":
       return ["Available commands:", ...COMMANDS.map(([c, d]) => "  " + pad(c, 30) + d)];
     case "whoami":
-      return [`${profile.name}. ${profile.role}.`, profile.intro, `Based in ${profile.location}.`];
+      return [
+        `${profile.name}. ${profile.headline}.`,
+        profile.subline,
+        profile.availability,
+        `Based in ${profile.location}.`,
+      ].filter(Boolean);
     case "ros2 node list":
       return [
-        { text: "/work", href: "#work" },
-        { text: "/skills", href: "#skills" },
+        { text: "/case_studies", href: "#work" },
+        { text: "/robotics", href: "#robotics" },
+        { text: "/more_projects", href: "#projects" },
+        { text: "/how_i_work", href: "#how-i-work" },
         { text: "/leadership", href: "#leadership" },
-        { text: "/channels", href: "#channels" },
+        { text: "/skills", href: "#skills" },
         { text: "/about", href: "#about" },
         { text: "/contact", href: "#contact" },
       ];
     case "projects":
     case "ros2 run vishwas projects":
       return [
-        ...projects.map((p) => `${pad(p.name, 28)}${pad(STATUS_TEXT[p.status] || p.status, 14)}${p.stack.slice(0, 3).join(", ")}`),
-        { text: "See the details in /work", href: "#work" },
+        "# case studies",
+        ...caseStudies.map((c) => `${pad(c.name, 26)}${c.tagline}`),
+        "# robotics",
+        `${pad("V-M.I.T.R.A", 26)}${robotics.vmitra.features.slice(0, 3).join(", ")}`,
+        `${pad(robotics.webTerminal.name, 26)}ROS 2 in the browser`,
+        "# more projects",
+        ...moreProjects.map((p) => `${pad(p.name, 26)}${p.meta}`),
+        { text: "Read the case studies", href: "#work" },
       ];
     case "skills":
     case "ros2 topic echo /skills":
@@ -66,10 +77,12 @@ function run(input) {
       return [
         "[sudo] password for recruiter: ********",
         "Access granted.",
-        { text: `Send the offer to ${profile.email}`, href: `mailto:${profile.email}` },
+        `Role: ${profile.headline}.`,
+        ...(profile.availability ? [profile.availability] : []),
+        { text: `Send the details to ${profile.email}`, href: `mailto:${profile.email}` },
       ];
     case "ls":
-      return ["projects/  skills/  resume.pdf  contact.txt", "Tip: type help to see what you can run."];
+      return ["case_studies/  robotics/  projects/  skills/  resume.pdf  contact.txt", "Tip: type help to see what you can run."];
     default:
       return [`${input.trim()}: command not found. Type help to see what's available.`];
   }
