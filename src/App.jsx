@@ -200,7 +200,7 @@ function SectionTitle({ id, children }) {
   );
 }
 
-export default function App() {
+export default function App({ onEnterLab }) {
   const [headMain, headParen] = profile.headline.split(/ (?=\()/);
   const featured = certifications.filter((c) => c.featured);
   const rest = certifications.filter((c) => !c.featured);
@@ -222,6 +222,11 @@ export default function App() {
                 {label}
               </a>
             ))}
+            {onEnterLab && (
+              <button type="button" className="lab-switch" onClick={onEnterLab}>
+                3D lab
+              </button>
+            )}
           </nav>
         </div>
       </header>

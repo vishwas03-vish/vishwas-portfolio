@@ -1,6 +1,20 @@
 # Vishwas B M · Portfolio
 
-React + Vite. The layout is a journal article: one reading column, notes in
+React + Vite, in two views that share the same content:
+
+- **The 3D lab** (`src/lab/`): a dark robotics lab built with Three.js and
+  React Three Fiber. A small robot drives along a planned path between five
+  stations; each project is a sculpture made of particles. Text cards and
+  panels are ordinary HTML on top of the canvas.
+- **The page** (`src/App.jsx`): the full portfolio as one readable page.
+
+Desktop visitors with a mouse start in the lab. Phones, touch screens,
+reduced-motion users, browsers without WebGL 2, and links to a section
+(such as `/#track-nes`) get the page. Either view links to the other, and
+`?view=lab` or `?view=page` forces one. The lab's code is a separate chunk,
+so the page never downloads three.js.
+
+The page is a journal article: one reading column, notes in
 the margin, wide figures, Spectral headings and Inter text on white, with one
 ultramarine accent. Projects are told as short stories. It also has an
 RViz-style robot you can drive (in the Robotics section) and an Ubuntu-style
@@ -35,6 +49,10 @@ certificates, about, education and links.
 
 Add a terminal command in `src/components/Terminal.jsx`, inside `run()`.
 
+In the lab, `src/lab/stops.js` lists the stations: their order, position,
+the short text on each card, and which panel opens. The particle shapes are
+generated in code in `src/lab/shapes.js` (no 3D model files).
+
 ## Deploy on Vercel
 
 1. Push this folder to a GitHub repo.
@@ -49,7 +67,15 @@ Every push to `main` redeploys the site.
 ```
 src/
   data.js                    your content
+  Root.jsx                   picks the lab or the page
   App.jsx                    page layout and sections
+  lab/
+    Lab.jsx                  boot screen, text cards, station rail, keys
+    Scene.jsx                the 3D scene, camera and robot
+    shapes.js                particle sculptures for each station
+    stops.js                 stations and camera positions
+    Panel.jsx                case-study and about panels
+    lab.css                  lab styles
   styles.css                 theme and layout
   components/
     RobotViewport.jsx        the drivable robot in the Robotics section
