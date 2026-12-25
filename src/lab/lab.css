@@ -164,6 +164,9 @@ body.in-lab {
   text-decoration: none;
   cursor: pointer;
 }
+.hud-links .short {
+  display: none;
+}
 .hud-id strong,
 .hud-links a,
 .hud-links button {
@@ -526,6 +529,16 @@ h1.card__title {
   }
   .hud-id span {
     display: none;
+  }
+  .hud-links .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .hud-links .short {
+    display: inline;
   }
   .hud-links a,
   .hud-links button {

@@ -60,7 +60,7 @@ export default function Root() {
     return (
       <>
         <Suspense fallback={null}>
-          <Lab entered={entered} onReady={onReady} />
+          <Lab entered={entered} onReady={onReady} onExit={() => switchTo("page")} />
         </Suspense>
         {!loaderGone && <Loader ready={labReady} onEnter={onEnter} onGone={onGone} />}
       </>

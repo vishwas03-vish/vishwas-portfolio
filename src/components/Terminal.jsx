@@ -31,7 +31,7 @@ function run(input) {
       return [
         `${profile.name}. ${profile.headline}.`,
         profile.subline,
-        profile.availability,
+        profile.openTo,
         `Based in ${profile.location}.`,
       ].filter(Boolean);
     case "ros2 node list":
@@ -80,7 +80,7 @@ function run(input) {
         "[sudo] password for recruiter: ********",
         "Access granted.",
         `Role: ${profile.headline}.`,
-        ...(profile.availability ? [profile.availability] : []),
+        ...(profile.openTo ? [profile.openTo] : []),
         { text: `Send the details to ${profile.email}`, href: `mailto:${profile.email}` },
       ];
     case "ls":
